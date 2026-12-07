@@ -12,21 +12,15 @@ OPENAI_API_KEY=你的API密钥
 OPENAI_MODEL=gpt-4o-mini
 OPENAI_BASE_URL=https://api.openai.com/v1
 
-SERVER_PORT=8080
-SERVER_MODE=release
-KNOWLEDGE_BASE_PATH=./data/knowledge_base/
-
-# 只读文件工具（list_files / read_file / search_file）
+# 只读文件工具的监控根目录，默认：./data
 FILE_READER_WATCH_DIR=./data
-FILE_READER_CHUNK_SIZE=30000
-FILE_READER_MAX_SEARCH_RESULTS=50
 
-# 默认只启用上面的 3 个文件工具；设 true 恢复 4 个演示运维工具
-OPS_TOOLS_ENABLED=false
-
-# ReAct 单次推理最大工具调用轮次（默认 40），复杂场景可调大
+# ReAct 单次推理最大工具调用轮次，默认：40
 AGENT_MAX_STEP=40
 ```
+
+`.env.example` 只保留必填项与常用改项，其余配置项（端口、监听地址、鉴权、跨域、
+分块大小、运维工具开关等）均有默认值，按需在 `.env` 中追加，详见 `config.md`。
 
 要点：
 - `OPENAI_API_KEY`：必填，不能保留 `sk-xxx` 占位值。
@@ -56,19 +50,6 @@ AGENT_MAX_STEP=40
 cd windows-amd64
 notepad .env
 start-agent.cmd
-```
-
-关于 `start.ps1`：Windows 默认把 `.ps1` 关联到记事本，双击只会打开文件而不会运行，这是系统默认行为，不是文件损坏。若要运行它：
-
-```powershell
-cd windows-amd64
-powershell -ExecutionPolicy Bypass -File .\start.ps1
-```
-
-或在文件上右键选择“使用 PowerShell 运行”。若系统执行策略为 Restricted，需要临时绕过：
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
 也可以直接运行可执行文件：
