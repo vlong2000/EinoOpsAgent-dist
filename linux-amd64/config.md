@@ -24,7 +24,7 @@
 | `FILE_READER_CHUNK_SIZE` | `30000` | 否 | 文件读取分块大小（按字符累计切块），默认 `30000` |
 | `FILE_READER_MAX_SEARCH_RESULTS` | `50` | 否 | search_file 单文件最多返回的匹配条数，默认 `50` |
 | `OPS_TOOLS_ENABLED` | `false` | 否 | 是否启用额外运维工具（网元状态、告警、ping、知识库），默认关闭 |
-| `AGENT_MAX_STEP` | `40` | 否 | 单轮推理最大工具调用轮次，默认 `40`，复杂场景可调到 `60` |
+| `AGENT_MAX_STEP` | `40` | 否 | 单轮推理最大轮次（模型思考一次算一轮，一轮内可并发多个工具调用），默认 `40`，复杂场景可调到 `60`；内部按每轮 2 个执行步换算并预留 1 轮收尾余量 |
 | `LLM_LOG_ENABLED` | `false` | 否 | 是否记录模型交互日志（含请求与响应正文），默认关闭 |
 | `LLM_LOG_DIR` | `./logs/llm` | 否 | 模型交互日志目录，`LLM_LOG_ENABLED=true` 时生效 |
 

@@ -15,7 +15,7 @@ OPENAI_BASE_URL=https://api.openai.com/v1
 # 只读文件工具的监控根目录，默认：./data
 FILE_READER_WATCH_DIR=./data
 
-# ReAct 单次推理最大工具调用轮次，默认：40
+# ReAct 单次推理最大轮次（思考一次算一轮），默认：40
 AGENT_MAX_STEP=40
 ```
 
@@ -36,9 +36,10 @@ AGENT_MAX_STEP=40
 - `FILE_READER_CHUNK_SIZE` / `FILE_READER_MAX_SEARCH_RESULTS` 可省略，默认 30000 字符 / 50 条。
 - `OPS_TOOLS_ENABLED=false`（默认）：只注册 `list_files`、`read_file`、`search_file`。
   设为 `true` 会额外注册网元状态、告警、ping、知识库 4 个演示工具；修改后需重启。
-- `AGENT_MAX_STEP`：单轮推理允许的工具调用步数，默认 40。大目录场景下模型容易反复翻文件，
-  调到 60 会留更多轮次但更慢；出现“达到最大推理步数”时，服务会用已收集的工具结果做一次
-  兜底总结，仍会返回结论而不是空回答。
+- `AGENT_MAX_STEP`：单轮推理的最大**推理轮次**（模型思考一次算一轮，一轮内可并发多个工具调用），
+  默认 40。大目录场景下模型容易反复翻文件，调到 60 会留更多轮次但更慢。
+  实现上每轮消耗 2 个图执行步，另留 1 轮余量用于收尾，因此 40 轮大致对应 82 个执行步；
+  出现“已达最大推理步数”时，服务会用已收集的工具结果做一次兜底总结，仍会返回结论而不是空回答。
 
 ## 二、启动
 
